@@ -1,6 +1,9 @@
 import { account, db, storage, DB, BUCKET, ID, Permission, Role } from "./appwrite";
 
-export const login = (email, password) => account.createEmailPasswordSession({ email, password });
+export async function login(email, password) {
+  await account.deleteSession({ sessionId: "current" }).catch(() => {});
+  return account.createEmailPasswordSession({ email, password });
+}
 export const logout = () => account.deleteSession({ sessionId: "current" });
 
 export async function register({ email, password, photo, ...profile }) {

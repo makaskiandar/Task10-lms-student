@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
-import { login } from "../lib/auth";
+import { login, getStudent } from "../lib/auth";
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
@@ -15,6 +15,7 @@ export default function Login() {
     setError("");
     try {
       await login(form.email, form.password);
+      await getStudent(); 
       await refresh();
       go("/");
     } catch (err) { setError(err.message); }
