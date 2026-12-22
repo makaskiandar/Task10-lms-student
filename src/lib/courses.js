@@ -28,3 +28,7 @@ export const addComment = (data) =>
     databaseId: DB, tableId: "comments", rowId: ID.unique(), data,
     permissions: [Permission.delete(Role.user(data.userId))],
   });
+  export const getCounts = (courseId) =>
+  Promise.all(["videos", "slides", "assignments"].map(async (t) =>
+    (await list(t, [Query.equal("courseId", courseId)])).length
+  ));

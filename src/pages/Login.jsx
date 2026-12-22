@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import AuthCard from "../components/AuthCard";
 import { login } from "../lib/auth";
 import { useAuth } from "../context/AuthContext";
 
@@ -11,6 +12,7 @@ export default function Login() {
 
   const submit = async (e) => {
     e.preventDefault();
+    setError("");
     try {
       await login(form.email, form.password);
       await refresh();
@@ -19,16 +21,17 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-slate-900 p-4">
-      <form onSubmit={submit} className="card w-full max-w-md space-y-3">
-        <h1 className="text-2xl font-extrabold">MAHI LMS student sign in</h1>
-        {["email", "password"].map((k) => (
-          <input key={k} type={k} required placeholder={k} className="input" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
+    <AuthCard>
+      <form onSubmit={submit} className="space-y-3">
+        {[["email", "Student Email"], ["password", "Password"]].map(([k, label]) => (
+          <label key={k} className="block text-xs font-semibold">{label}
+            <input type={k} required className="input" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
+          </label>
         ))}
-        {error && <p className="text-rose-600">{error}</p>}
+        {error && <p className="text-sm text-rose-600">{error}</p>}
         <button className="btn w-full">Sign in</button>
-        <p className="text-center">New here? <Link className="text-blue-600" to="/register">Create account</Link></p>
+        <p className="text-center text-sm">New here? <Link className="text-blue-600" to="/register">Create account</Link></p>
       </form>
-    </div>
+    </AuthCard>
   );
 }

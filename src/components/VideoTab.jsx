@@ -14,9 +14,13 @@ export default function VideoTab({ videos }) {
         <p className="text-slate-500">Week {video.week}. {video.description}</p>
         <Comments key={video.$id} videoId={video.$id} />
       </div>
-      <div className="space-y-2">
+            <div className="card h-fit space-y-2 !p-3">
+        <p className="text-xs font-bold text-slate-500">UP NEXT ({videos.length})</p>
         {videos.map((v, i) => (
-          <button key={v.$id} onClick={() => setIndex(i)} className={`card w-full !p-3 text-left ${i === index ? "!border-blue-500" : ""}`}>{v.title}</button>
+          <button key={v.$id} onClick={() => setIndex(i)} className={`flex w-full items-center gap-3 rounded-xl border p-2 text-left text-sm ${i === index ? "border-blue-400 bg-blue-50" : "border-transparent"}`}>
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-600 text-white">▶</span>
+            <span><b>{v.title}</b><br /><span className="text-xs text-slate-500">Week {v.week}</span></span>
+          </button>
         ))}
       </div>
     </div>
